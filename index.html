@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avalie nossa empresa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      text-align: center;
+      padding: 20px;
+      margin: 0;
+    }
+    h2 {
+      color: #333;
+      margin-bottom: 25px;
+      font-size: 1.5em;
+    }
+    .mensagem-btn, .avaliar-btn {
+      display: block;
+      margin: 10px auto;
+      padding: 18px;
+      background: #4285F4;
+      color: white;
+      text-decoration: none;
+      border: none;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 400px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .mensagem-btn:hover, .avaliar-btn:hover {
+      background: #3367d6;
+    }
+    select {
+      width: 90%;
+      max-width: 400px;
+      padding: 15px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Escolha uma mensagem e avalie nossa empresa</h2>
+
+  <select id="mensagem">
+    <option value="Atendimento excelente! Recomendo muito.">Atendimento excelente! Recomendo muito.</option>
+    <option value="Gostei do serviço, ótima experiência.">Gostei do serviço, ótima experiência.</option>
+    <option value="Fui muito bem atendido, voltarei com certeza!">Fui muito bem atendido, voltarei com certeza!</option>
+    <option value="Equipe atenciosa e profissional. Recomendo!">Equipe atenciosa e profissional. Recomendo!</option>
+    <option value="Serviço de alta qualidade. Muito satisfeito!">Serviço de alta qualidade. Muito satisfeito!</option>
+  </select>
+
+  <button class="mensagem-btn" onclick="copiarMensagem()">📋 Copiar mensagem</button>
+
+  <a class="avaliar-btn" href="https://search.google.com/local/writereview?placeid=ChIJjzI1z5fP2JQR99qZ2H7rGI0" target="_blank">
+    ⭐ Avaliar agora
+  </a>
+
+  <script>
+    function copiarMensagem() {
+      const select = document.getElementById('mensagem');
+      const mensagem = select.value;
+      navigator.clipboard.writeText(mensagem).then(() => {
+        alert("Mensagem copiada! Agora clique em 'Avaliar agora' e cole no Google.");
+      }).catch(err => {
+        alert("Falha ao copiar a mensagem: " + err);
+      });
+    }
+  </script>
+
+</body>
+</html>
